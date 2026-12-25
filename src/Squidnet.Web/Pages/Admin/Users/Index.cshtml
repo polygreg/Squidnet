@@ -1,0 +1,49 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Users</h1>
+    <a class="btn btn-primary" asp-page="Create">Add user</a>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr><th scope="col">Email</th><th scope="col">Access</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr>
+                        <td class="text-break">@user.Email</td>
+                        <td>
+                            @if (user.IsAdministrator)
+                            {
+                                <span class="badge badge-admin">Administrator</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-rank">View only</span>
+                            }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            @if (user.Id == Model.CurrentUserId)
+                            {
+                                <span class="text-body-secondary small">This is you</span>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-primary" asp-page="Edit" asp-route-id="@user.Id" aria-label="Edit @user.Email">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@user.Id" aria-label="Delete @user.Email">Delete</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

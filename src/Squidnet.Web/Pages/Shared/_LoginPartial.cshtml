@@ -1,0 +1,10 @@
+<ul class="navbar-nav align-items-md-center">
+    <li class="nav-item">
+        <a class="nav-link text-break" asp-page="/Account/ChangePassword" title="Change your password">@User.Identity?.Name</a>
+    </li>
+    <li class="nav-item">
+        <form method="post" asp-page="/Account/Logout">
+            <button type="submit" class="nav-link btn btn-link">Log out</button>
+        </form>
+    </li>
+</ul>

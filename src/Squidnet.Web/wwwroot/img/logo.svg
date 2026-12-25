@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 64" role="img" aria-label="Blue tang fish">
+  <path d="M62 32 L84 12 Q78 32 84 52 Z" fill="#ffd21f"/>
+  <path d="M16 20 Q38 -4 62 24 L62 40 Q38 68 16 44 Z" fill="#0a1a3f"/>
+  <ellipse cx="36" cy="32" rx="32" ry="21" fill="#1f5eff"/>
+  <path d="M24 17 Q46 13 66 30 L66 34 Q58 40 48 38 Q54 30 44 26 Q34 24 24 17 Z" fill="#0a1a3f"/>
+  <path d="M34 34 Q42 32 44 38 Q38 44 32 40 Z" fill="#ffd21f"/>
+  <circle cx="15" cy="28" r="4.5" fill="#fff"/>
+  <circle cx="14" cy="28" r="2.3" fill="#0a1a3f"/>
+</svg>

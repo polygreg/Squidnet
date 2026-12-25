@@ -1,0 +1,12 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = Model.Heading;
+}
+
+<div class="text-center py-5">
+    <h1 class="h2">@Model.Heading</h1>
+    <p class="text-body-secondary">@Model.Description</p>
+    <p class="small">Request ID: <code>@Model.RequestId</code></p>
+    <a class="btn btn-primary" asp-page="/Personnel/Index">Go to the personnel list</a>
+</div>

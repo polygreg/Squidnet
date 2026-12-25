@@ -1,0 +1,103 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Personnel";
+    var isAdministrator = User.IsInRole(AppRoles.Administrator);
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Personnel</h1>
+        <span class="text-body-secondary small">Records found: @Model.People.TotalCount</span>
+    </div>
+    @if (isAdministrator)
+    {
+        <a class="btn btn-primary" asp-page="Create">Add person</a>
+    }
+</div>
+
+<form method="get" class="card mb-4" role="search">
+    <div class="card-body row g-3 align-items-end">
+        <div class="col-md-5">
+            <label asp-for="Search" class="form-label"></label>
+            <input asp-for="Search" type="search" class="form-control" placeholder="Name, nickname, AKA or skill" />
+        </div>
+        <div class="col-md-3">
+            <label asp-for="RankId" class="form-label"></label>
+            <select asp-for="RankId" asp-items="Model.RankOptions" class="form-select">
+                <option value="">All ranks</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label asp-for="Sort" class="form-label"></label>
+            <select asp-for="Sort" asp-items="Html.GetEnumSelectList<PersonnelSort>()" class="form-select"></select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary flex-grow-1">Search</button>
+            <a class="btn btn-outline-secondary" asp-page="Index">Clear</a>
+        </div>
+    </div>
+</form>
+
+@if (Model.People.TotalCount == 0)
+{
+    <div class="card">
+        <div class="card-body text-center text-body-secondary py-5">There are no personnel records to show.</div>
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col"><span class="visually-hidden">Photo</span></th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Nickname</th>
+                        <th scope="col">AKA</th>
+                        @if (isAdministrator)
+                        {
+                            <th scope="col"><span class="visually-hidden">Actions</span></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var person in Model.People.Items)
+                    {
+                        <tr>
+                            <td><partial name="_Avatar" model="new AvatarModel(person.ProfilePhotoId, person.FirstName, person.LastName)" /></td>
+                            <td class="text-break">
+                                <a class="fw-semibold text-decoration-none" asp-page="Details" asp-route-id="@person.Id">@person.LastName, @person.FirstName</a>
+                            </td>
+                            <td><span class="badge badge-rank">@person.RankName</span></td>
+                            <td class="text-break">@person.Nickname</td>
+                            <td class="text-break">@person.AlsoKnownAs</td>
+                            @if (isAdministrator)
+                            {
+                                <td class="text-end text-nowrap">
+                                    <a class="btn btn-sm btn-outline-primary" asp-page="Edit" asp-route-id="@person.Id" aria-label="Edit @person.FirstName @person.LastName">Edit</a>
+                                    <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@person.Id" aria-label="Delete @person.FirstName @person.LastName">Delete</a>
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (Model.People.TotalPages > 1)
+    {
+        <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Pages of results">
+            <a class="btn btn-outline-primary @(Model.People.PageNumber == 1 ? "invisible" : "")" asp-page="Index"
+               asp-route-Search="@Model.Search" asp-route-RankId="@Model.RankId" asp-route-Sort="@Model.Sort"
+               asp-route-PageNumber="@(Model.People.PageNumber - 1)">Previous</a>
+            <span>Page @Model.People.PageNumber of @Model.People.TotalPages</span>
+            <a class="btn btn-outline-primary @(Model.People.PageNumber == Model.People.TotalPages ? "invisible" : "")" asp-page="Index"
+               asp-route-Search="@Model.Search" asp-route-RankId="@Model.RankId" asp-route-Sort="@Model.Sort"
+               asp-route-PageNumber="@(Model.People.PageNumber + 1)">Next</a>
+        </nav>
+    }
+}

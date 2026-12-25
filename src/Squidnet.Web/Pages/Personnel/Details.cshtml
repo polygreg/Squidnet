@@ -1,0 +1,68 @@
+@page "{id:int}"
+@model DetailsModel
+@{
+    var person = Model.Person;
+    ViewData["Title"] = $"{person.FirstName} {person.LastName}";
+}
+
+<nav aria-label="Breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-page="Index">Personnel</a></li>
+        <li class="breadcrumb-item active" aria-current="page">@ViewData["Title"]</li>
+    </ol>
+</nav>
+
+<div class="card mb-4">
+    <div class="card-body p-4">
+        <div class="row g-4">
+            <div class="col-md-auto text-center">
+                <partial name="_Avatar" model='new AvatarModel(person.ProfilePhotoId, person.FirstName, person.LastName, "avatar-lg")' />
+            </div>
+            <div class="col">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
+                    <div>
+                        <h1 class="h3 mb-1 text-break">@ViewData["Title"]</h1>
+                        <span class="badge badge-rank fs-6">@person.RankName</span>
+                    </div>
+                    @if (User.IsInRole(AppRoles.Administrator))
+                    {
+                        <div>
+                            <a class="btn btn-primary" asp-page="Edit" asp-route-id="@person.Id">Edit</a>
+                            <a class="btn btn-outline-danger" asp-page="Delete" asp-route-id="@person.Id">Delete</a>
+                        </div>
+                    }
+                </div>
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">Nickname</dt>
+                    <dd class="col-sm-9 text-break">@(person.Nickname ?? "-")</dd>
+                    <dt class="col-sm-3">AKA</dt>
+                    <dd class="col-sm-9 text-break">@(person.AlsoKnownAs ?? "-")</dd>
+                    <dt class="col-sm-3">Special skills</dt>
+                    <dd class="col-sm-9 text-break text-preserve-lines">@(person.SpecialSkills ?? "-")</dd>
+                    <dt class="col-sm-3">Last change</dt>
+                    <dd class="col-sm-9 mb-0">@person.ModifiedUtc.ToString("d MMM yyyy HH:mm") UTC</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5">Additional photos</h2>
+@if (person.AdditionalPhotoIds.Count == 0)
+{
+    <p class="text-body-secondary">There are no additional photos.</p>
+}
+else
+{
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
+        @foreach (var id in person.AdditionalPhotoIds)
+        {
+            var url = Url.RouteUrl("AdditionalPhoto", new { id });
+            <div class="col">
+                <a href="@url" target="_blank">
+                    <img class="photo-tile" src="@url" alt="Additional photo of @ViewData["Title"]. Opens in a new tab." loading="lazy" />
+                </a>
+            </div>
+        }
+    </div>
+}
