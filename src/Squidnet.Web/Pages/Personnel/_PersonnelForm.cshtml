@@ -52,6 +52,7 @@
                 <label asp-for="Input.ProfilePhoto" class="form-label"></label>
                 <input asp-for="Input.ProfilePhoto" class="form-control" accept="image/jpeg,image/png,image/webp" />
                 <span asp-validation-for="Input.ProfilePhoto" class="text-danger small"></span>
+                <partial name="_CameraButton" model="@Html.IdFor(m => m.Input.ProfilePhoto)" />
                 @if (Model.CurrentProfilePhotoId is not null)
                 {
                     <div class="d-flex align-items-center gap-3 mt-3">
@@ -68,6 +69,7 @@
                 <input asp-for="Input.AdditionalPhotos" class="form-control" accept="image/jpeg,image/png,image/webp" />
                 <div class="form-text">You can add a maximum of 4 photos each time you save.</div>
                 <span asp-validation-for="Input.AdditionalPhotos" class="text-danger small"></span>
+                <partial name="_CameraButton" model="@Html.IdFor(m => m.Input.AdditionalPhotos)" />
             </div>
             @if (Model.CurrentAdditionalPhotoIds.Count > 0)
             {
@@ -90,3 +92,5 @@
         </div>
     </div>
 </div>
+
+<partial name="_CameraDialog" />

@@ -85,5 +85,7 @@ but frequent calls prevent the automatic pause of a serverless database.
 
 ## Photos
 
+You can upload a photo or take one with the camera of the device. The camera needs HTTPS (or `localhost`).
+
 The server decodes each uploaded photo and saves a new JPEG with a maximum edge of 1600 pixels. This refuses files
 that are not photos, and it removes metadata such as the GPS location. The original file is not kept.

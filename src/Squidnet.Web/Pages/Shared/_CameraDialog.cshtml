@@ -1,0 +1,22 @@
+@* The camera dialog for all _CameraButton partials on a page. camera.js controls it. *@
+<div class="modal fade" id="cameraDialog" tabindex="-1" aria-labelledby="cameraDialogTitle" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-fullscreen-sm-down">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="cameraDialogTitle">Take a photo</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="alert alert-danger d-none" role="alert" data-camera="error"></div>
+                <video class="camera-view" autoplay playsinline muted data-camera="video" aria-label="Camera view"></video>
+                <canvas class="camera-view d-none" data-camera="canvas" role="img" aria-label="Your photo"></canvas>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-primary me-auto d-none" data-camera="switch">Change camera</button>
+                <button type="button" class="btn btn-outline-primary d-none" data-camera="retake">Take again</button>
+                <button type="button" class="btn btn-primary" data-camera="capture" disabled>Take photo</button>
+                <button type="button" class="btn btn-primary d-none" data-camera="accept">Use photo</button>
+            </div>
+        </div>
+    </div>
+</div>

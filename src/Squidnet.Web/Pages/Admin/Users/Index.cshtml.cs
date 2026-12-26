@@ -21,11 +21,7 @@ public class IndexModel(ApplicationDbContext db, UserManager<IdentityUser> userM
     /// <summary>Loads the users with one query.</summary>
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
-        var administratorIds =
-            from userRole in db.UserRoles
-            join role in db.Roles on userRole.RoleId equals role.Id
-            where role.Name == AppRoles.Administrator
-            select userRole.UserId;
+        var administratorIds = db.AdministratorIds();
 
         Users = await db.Users
             .OrderBy(u => u.Email)
