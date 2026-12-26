@@ -1,0 +1,141 @@
+/* Blue tang theme: royal blue body, near-black navy markings and a yellow tail. */
+:root {
+  --tang-blue: #1549d1;
+  --tang-blue-dark: #0f379f;
+  --tang-blue-pale: #e8eefc;
+  --tang-navy: #0a1a3f;
+  --tang-yellow: #ffd21f;
+
+  --bs-primary: var(--tang-blue);
+  --bs-primary-rgb: 21, 73, 209;
+  --bs-link-color: var(--tang-blue);
+  --bs-link-color-rgb: 21, 73, 209;
+  --bs-link-hover-color: var(--tang-blue-dark);
+  --bs-link-hover-color-rgb: 15, 55, 159;
+  --bs-body-bg: #f5f7fc;
+  --bs-body-bg-rgb: 245, 247, 252;
+  --bs-body-color: #1a2238;
+  --bs-heading-color: var(--tang-navy);
+}
+
+/* Navigation */
+.app-navbar {
+  background: linear-gradient(90deg, var(--tang-navy), var(--tang-blue-dark));
+  border-bottom: 3px solid var(--tang-yellow);
+}
+
+.app-navbar .nav-link:hover,
+.app-navbar .nav-link:focus-visible {
+  color: var(--tang-yellow);
+}
+
+/* Buttons and form controls */
+.btn-primary {
+  --bs-btn-bg: var(--tang-blue);
+  --bs-btn-border-color: var(--tang-blue);
+  --bs-btn-hover-bg: var(--tang-blue-dark);
+  --bs-btn-hover-border-color: var(--tang-blue-dark);
+  --bs-btn-active-bg: var(--tang-navy);
+  --bs-btn-active-border-color: var(--tang-navy);
+  --bs-btn-focus-shadow-rgb: 21, 73, 209;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--tang-blue);
+  --bs-btn-border-color: var(--tang-blue);
+  --bs-btn-hover-bg: var(--tang-blue);
+  --bs-btn-hover-border-color: var(--tang-blue);
+  --bs-btn-active-bg: var(--tang-blue-dark);
+  --bs-btn-active-border-color: var(--tang-blue-dark);
+}
+
+.form-control,
+.form-select,
+.form-check-input {
+  background-color: #fff;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--tang-blue);
+  box-shadow: 0 0 0 .2rem rgba(21, 73, 209, .2);
+}
+
+.form-check-input:checked {
+  background-color: var(--tang-blue);
+  border-color: var(--tang-blue);
+}
+
+.required::after {
+  content: " *";
+  color: var(--bs-danger);
+}
+
+/* Panels, tables and pages */
+.card {
+  --bs-card-bg: #fff;
+  --bs-card-border-color: #dbe2f1;
+  box-shadow: 0 1px 3px rgba(10, 26, 63, .08);
+}
+
+.table {
+  --bs-table-bg: transparent;
+}
+
+.table thead th {
+  background-color: var(--tang-blue-pale);
+  color: var(--tang-navy);
+  white-space: nowrap;
+}
+
+.pagination {
+  --bs-pagination-active-bg: var(--tang-blue);
+  --bs-pagination-active-border-color: var(--tang-blue);
+}
+
+.badge-rank {
+  background-color: var(--tang-blue-pale);
+  color: var(--tang-blue-dark);
+}
+
+.badge-admin {
+  background-color: var(--tang-yellow);
+  color: var(--tang-navy);
+}
+
+.text-preserve-lines {
+  white-space: pre-line;
+}
+
+/* Photos */
+.avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--tang-blue);
+  color: #fff;
+  font-weight: 600;
+}
+
+.avatar-lg {
+  width: 12rem;
+  height: 12rem;
+  font-size: 4rem;
+  border: 4px solid var(--tang-yellow);
+}
+
+.photo-tile {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--bs-border-radius);
+}
+
+.login-panel {
+  max-width: 26rem;
+}

@@ -1,0 +1,16 @@
+@page
+@model CreateModel
+@{
+    ViewData["Title"] = "Add person";
+}
+
+<h1 class="h3 mb-3">Add person</h1>
+<form method="post" enctype="multipart/form-data">
+    <partial name="_PersonnelForm" model="Model" />
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a class="btn btn-link" asp-page="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

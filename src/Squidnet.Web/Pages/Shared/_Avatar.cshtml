@@ -1,0 +1,9 @@
+@model AvatarModel
+@if (Model.PhotoId is { } photoId)
+{
+    <img class="avatar @Model.CssClass" src="@Url.RouteUrl("ProfilePhoto", new { id = photoId })" alt="Photo of @Model.FirstName @Model.LastName" loading="lazy" />
+}
+else
+{
+    <span class="avatar @Model.CssClass" aria-hidden="true">@Model.Initials</span>
+}

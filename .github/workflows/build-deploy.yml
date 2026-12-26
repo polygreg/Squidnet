@@ -1,0 +1,101 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - run: dotnet tool restore
+      - run: dotnet build --configuration Release
+
+      - name: Make sure that the migrations agree with the model
+        run: dotnet ef migrations has-pending-model-changes --project src/Squidnet.Web --configuration Release --no-build
+
+      - name: Publish the app
+        run: dotnet publish src/Squidnet.Web --configuration Release --no-build --output publish
+
+      - name: Create the migration bundle
+        run: dotnet ef migrations bundle --project src/Squidnet.Web --configuration Release --self-contained --target-runtime linux-x64 --output efbundle
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: app
+          path: publish
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: migrations
+          path: efbundle
+          if-no-files-found: error
+
+  deploy:
+    # The deployment starts only from main, and only after you set the repository variables (refer to the README).
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.AZURE_WEBAPP_NAME != ''
+    needs: build
+    runs-on: ubuntu-latest
+    environment: Production
+    concurrency: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      SQL_SERVER: ${{ vars.AZURE_SQL_SERVER }}
+      FIREWALL_RULE: github-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: app
+          path: publish
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: migrations
+
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Open the SQL firewall for this runner
+        run: |
+          ip=$(curl --fail --silent --show-error --retry 3 https://api.ipify.org)
+          az sql server firewall-rule create --resource-group "$RESOURCE_GROUP" --server "$SQL_SERVER" \
+            --name "$FIREWALL_RULE" --start-ip-address "$ip" --end-ip-address "$ip" --output none
+
+      - name: Apply the database migrations
+        env:
+          ConnectionStrings__DefaultConnection: "Server=tcp:${{ vars.AZURE_SQL_SERVER }}.database.windows.net,1433;Database=${{ vars.AZURE_SQL_DATABASE }};Authentication=Active Directory Default;Encrypt=True;Connect Timeout=60"
+        run: |
+          chmod +x efbundle
+          ./efbundle
+
+      - name: Close the SQL firewall
+        if: always()
+        run: az sql server firewall-rule delete --resource-group "$RESOURCE_GROUP" --server "$SQL_SERVER" --name "$FIREWALL_RULE"
+
+      - name: Deploy the app
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          package: publish

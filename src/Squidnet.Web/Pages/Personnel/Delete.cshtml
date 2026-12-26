@@ -1,0 +1,16 @@
+@page "{id:int}"
+@model DeleteModel
+@{
+    ViewData["Title"] = "Delete person";
+}
+
+<div class="login-panel">
+    <h1 class="h3 mb-3">Delete person</h1>
+    <form method="post" class="card">
+        <div class="card-body">
+            <p>Do you want to delete <strong class="text-break">@Model.FullName</strong> and all photos of this person? You cannot undo this.</p>
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a class="btn btn-link" asp-page="Details" asp-route-id="@RouteData.Values["id"]">Cancel</a>
+        </div>
+    </form>
+</div>
